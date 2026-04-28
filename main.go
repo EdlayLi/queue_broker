@@ -26,8 +26,8 @@ func (b *Broker) queueHandler(w http.ResponseWriter, r *http.Request) {
 	switch r.Method {
 	case http.MethodGet:
 		b.mu.Lock()
-		q := b.queues[key]
 
+		q := b.queues[key]
 		if q != nil && len(q.messages) > 0 {
 			msg := q.messages[0]
 			q.messages = q.messages[1:]
@@ -42,7 +42,6 @@ func (b *Broker) queueHandler(w http.ResponseWriter, r *http.Request) {
 		}
 
 		timeout := r.URL.Query().Get("timeout")
-
 		if timeout == "" {
 			b.mu.Unlock()
 			w.WriteHeader(http.StatusNotFound)
@@ -50,8 +49,8 @@ func (b *Broker) queueHandler(w http.ResponseWriter, r *http.Request) {
 		}
 
 		b.mu.Unlock()
-		msg, err := b.waitForMessage(q, timeout)
 
+		msg, err := b.waitForMessage(q, timeout)
 		if err != nil {
 			w.WriteHeader(http.StatusNotFound)
 			return
@@ -70,6 +69,7 @@ func (b *Broker) queueHandler(w http.ResponseWriter, r *http.Request) {
 		if !ok {
 			b.queues[key] = &Queue{}
 		}
+
 		if len(b.queues[key].waiters) != 0 {
 			ch := b.queues[key].waiters[0]
 			b.queues[key].waiters = b.queues[key].waiters[1:]
@@ -116,7 +116,9 @@ func main() {
 	addr := fmt.Sprintf(":%d", *port)
 	b := Broker{queues: make(map[string]*Queue)}
 	http.HandleFunc("/", b.queueHandler)
+
 	fmt.Println("start server in ", addr)
+
 	err := http.ListenAndServe(addr, nil)
 	if err != nil {
 		fmt.Println("что-то не так", err)
