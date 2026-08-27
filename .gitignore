@@ -1,0 +1,35 @@
+.env
+queue_broker
+*.exe
+
+# AI assistants
+CLAUDE.md
+AGENTS.md
+.claude/
+.claude_*
+.claudecode/
+.codex/
+.cursor/
+.cursorrules
+.cursorignore
+.opencode/
+opencode.json
+opencode.jsonc
+.aider*
+.copilot/
+.github/copilot-instructions.md
+.windsurf/
+.windsurfrules
+.continue/
+.cline/
+.roo/
+.roomodes
+.zed/
+
+# IDE
+.idea/
+.vscode/
+.trunk/
+
+# macOS
+.DS_Store
